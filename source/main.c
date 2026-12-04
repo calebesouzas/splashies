@@ -1,4 +1,5 @@
 #include <raylib.h>
+#include <raymath.h>
 
 #include "screen.h"
 #include "squid.h"
@@ -12,9 +13,8 @@ int main(void)
 
   InitWindow(0, 0, "Splashies");
   RenderTexture virtualScreen = SetupScreenTexture();
-  const Vector2 CENTER = {virtualScreen.texture.width / 2.0f, virtualScreen.texture.height / 2.0f};
 
-  Player player = SpawnPlayer(CENTER);
+  Player player = SpawnPlayer(Vector2Zero());
 
   while (!WindowShouldClose())
   {
@@ -22,12 +22,15 @@ int main(void)
 
     BeginDrawing();
       ClearBackground(BLACK);
+
       BeginTextureMode(virtualScreen);
-        ClearBackground(BLACK);
+        BeginMode2D(player.camera);
+          ClearBackground(BLACK);
 
-        DrawPlayer(&player);
+          DrawPlayer(&player);
+        EndMode2D();
 
-        DrawFPS(0, 0);
+        DrawFPS(1, 1);
       EndTextureMode();
 
       DrawUpscaledScreen(virtualScreen);

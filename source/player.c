@@ -4,17 +4,25 @@
 #include <raymath.h>
 
 #include "player.h"
+#include "screen.h"
 
 Player SpawnPlayer(Vector2 spawnPosition)
 {
   Player player = {
+    .camera = {
+      .offset = GetVirtualScreenCenter(),
+      .target = spawnPosition,
+      .rotation = 0.0f,
+      .zoom = 1.0f,
+    },
     .squid = SpawnSquid(spawnPosition),
-    .inputDirection = (Vector2){0.0f, 0.0f},
+    .inputDirection = Vector2Zero(),
   };
 
   return player;
 }
 
+#define ROUND_FUNCTION floorf
 void UpdatePlayer(Player *player, float delta)
 {
   // TODO: add Android joystick
@@ -29,9 +37,14 @@ void UpdatePlayer(Player *player, float delta)
   player->squid.velocity = Vector2Scale(direction, SQUID_SPEED * delta);
 
   player->squid.position = Vector2Add(player->squid.position, player->squid.velocity);
+
+  Vector2 positionRounded = (Vector2){
+    .x = ROUND_FUNCTION(player->squid.position.x),
+    .y = ROUND_FUNCTION(player->squid.position.y)
+  };
+  player->camera.target = positionRounded;
 }
 
-#define ROUND_FUNCTION floorf
 void DrawPlayer(Player *player)
 {
   Vector2 positionRounded = (Vector2){

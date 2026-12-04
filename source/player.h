@@ -4,6 +4,7 @@
 #include "squid.h"
 
 typedef struct {
+  Camera2D camera;
   Squid squid;
   Vector2 inputDirection;
 } Player;
