@@ -49,4 +49,14 @@ void DrawPlayer(Player *player)
     .y = ROUND_FUNCTION(player->squid.position.y)
   };
   DrawCircleV(positionRounded, SQUID_RADIUS, BLUE);
+
+  if (Vector2LengthSqr(player->inputDirection) <= 0.2*0.2)
+  {
+    return;
+  }
+
+  Vector2 directionIndicatorOffset = Vector2Scale(player->inputDirection, SQUID_RADIUS);
+  Vector2 directionIndicatorPosition = Vector2Add(positionRounded, directionIndicatorOffset);
+
+  DrawCircleV(directionIndicatorPosition, 1, WHITE);
 }
