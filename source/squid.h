@@ -3,7 +3,7 @@
 
 #include <raylib.h>
 
-#define SQUID_RADIUS 10.0f // px
+#define SQUID_RADIUS 6 // px
 #define SQUID_SPEED 20 // px/s
 
 typedef struct {
