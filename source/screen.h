@@ -6,5 +6,9 @@
 
 RenderTexture SetupScreenTexture(void);
 void DrawUpscaledScreen(RenderTexture screen);
+Vector2 GetVirtualScreenDimensions(void);
+Vector2 GetVirtualScreenCenter(void);
+float GetVirtualScreenWidth(void);
+float GetVirtualScreenHeight(void);
 
 #endif

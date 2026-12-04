@@ -1,16 +1,41 @@
 #include <math.h>
 #include <raylib.h>
+#include <raymath.h>
 
 #include "screen.h"
 
 static Rectangle g_source_rect = {0};
 static Rectangle g_target_rect = {0};
-static float g_scale_factor = 0.0f;
+static float g_scale_factor = 0;
+static Vector2 g_dimensions = {0};
+
+Vector2 GetVirtualScreenDimensions(void)
+{
+  return g_dimensions;
+}
+
+Vector2 GetVirtualScreenCenter(void)
+{
+  return Vector2Scale(GetVirtualScreenDimensions(), 0.5);
+}
+
+float GetVirtualScreenWidth(void)
+{
+  return g_dimensions.x;
+}
+
+float GetVirtualScreenHeight(void)
+{
+  return g_dimensions.y;
+}
 
 RenderTexture SetupScreenTexture(void)
 {
   RenderTexture screen = LoadRenderTexture(PIXEL_SCREEN_WIDTH, PIXEL_SCREEN_HEIGHT);
   SetTextureFilter(screen.texture, TEXTURE_FILTER_POINT);
+
+  g_dimensions.x = screen.texture.width;
+  g_dimensions.y = screen.texture.height;
 
   g_source_rect.x = 0;
   g_source_rect.y = 0;
