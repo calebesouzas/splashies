@@ -1,3 +1,5 @@
+#include <limits.h>
+
 #define NOB_IMPLEMENTATION
 #define NOB_NO_ECHO
 #include "include/nob.h"
@@ -36,7 +38,7 @@ bool find_sources_excluding_main(Nob_Walk_Entry entry)
 bool make_dir_parents(const char *path)
 {
   size_t real_length = strlen(path);
-  int length = real_length > ((1 << 31) - 1) ? ((1 << 31) - 1) : (int) real_length;
+  int length = real_length > INT_MAX ? INT_MAX : (int) real_length;
 
   bool result = true;
   char temp[4096] = {0};
