@@ -22,17 +22,35 @@ static inline void cmd_push_sources(Nob_Cmd *command, const Nob_File_Paths *sour
   }
 }
 
-bool find_sources_excluding_main(Nob_Walk_Entry entry)
+typedef struct {
+  Nob_File_Paths *paths;
+  const char *extension;
+} ExtensionFinderData;
+
+bool find_file_by_extension_impl(Nob_Walk_Entry entry)
 {
+  ExtensionFinderData *data = (void*) entry.data;
   if (entry.type == NOB_FILE_REGULAR)
   {
     Nob_String_View path = nob_sv_from_cstr(entry.path);
-    if (nob_sv_ends_with_cstr(path, ".c"))
+    if (nob_sv_ends_with_cstr(path, data->extension))
     {
-      nob_da_append((Nob_File_Paths*) entry.data, strdup(path.data));
+#ifndef NOB_NO_ECHO
+      nob_log(NOB_INFO, "found '%s' file: "SV_Fmt, data->extension, SV_Arg(path));
+#endif
+      nob_da_append(data->paths, strdup(path.data));
     }
   }
   return true;
+}
+
+bool find_file_by_extension(const char *dir_path, const char *extension, Nob_File_Paths *out_paths)
+{
+  ExtensionFinderData data = {
+    .paths = out_paths,
+    .extension = extension,
+  };
+  return nob_walk_dir(dir_path, find_file_by_extension_impl, .data = &data);
 }
 
 bool make_dir_parents(const char *path)
@@ -304,7 +322,7 @@ int main(int argc, char **argv)
   NOB_GO_REBUILD_URSELF(argc, argv);
 
   Nob_File_Paths source_paths = {0};
-  if (!nob_walk_dir(SOURCE_PATH, find_sources_excluding_main, .data = &source_paths))
+  if (!find_file_by_extension("./source/", ".c", &source_paths))
   {
     nob_log(NOB_ERROR, "failed to walk over "SOURCE_PATH);
     return 1;
