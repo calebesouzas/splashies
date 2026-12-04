@@ -1,0 +1,7 @@
+build_linux/
+build_android/
+build_windows/
+nob.old
+nob
+android/rish.txt
+android/*.keystore
