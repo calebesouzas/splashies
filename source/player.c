@@ -27,14 +27,11 @@ void UpdatePlayer(Player *player, float delta)
 {
   // TODO: add Android joystick
 
-  Vector2 direction = {
-    IsKeyDown(KEY_D) - IsKeyDown(KEY_A),
-    IsKeyDown(KEY_S) - IsKeyDown(KEY_W)
-  };
+  player->inputDirection.x = IsKeyDown(KEY_D) - IsKeyDown(KEY_A);
+  player->inputDirection.y = IsKeyDown(KEY_S) - IsKeyDown(KEY_W);
+  player->inputDirection = Vector2Normalize(player->inputDirection);
 
-  direction = Vector2Normalize(direction);
-
-  player->squid.velocity = Vector2Scale(direction, SQUID_SPEED * delta);
+  player->squid.velocity = Vector2Scale(player->inputDirection, SQUID_SPEED * delta);
 
   player->squid.position = Vector2Add(player->squid.position, player->squid.velocity);
 
