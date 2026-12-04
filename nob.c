@@ -110,25 +110,14 @@ bool build_linux(const Nob_File_Paths *sources)
   }
 
   Nob_Cmd command = {0};
-  nob_cmd_append(&command, "clang", "-c", "-o", "./build_linux/game.o", "-I./include");
+  nob_cmd_append(&command, "clang", "-o", "./build_linux/splashies", "-I./include");
+  cmd_push_sources(&command, sources);
+  nob_cmd_append(&command, RAYLIB_PATH);
+  nob_cmd_append(&command, "-lm", "-lpthread", "-ldl", "-lrt", "-lX11");
 
   if (!nob_cmd_run(&command))
   {
     nob_log(NOB_ERROR, "compilation command failed\n");
-    return false;
-  }
-
-  nob_cmd_append(&command,
-    "clang",
-      "-o", "./build_linux/splashies",
-      "./build_linux/game.o", "./build_linux/libraylib.a",
-      "-lm", "-lpthread", "-ldl", "-lrt", "-lX11"
-  );
-  cmd_push_sources(&command, sources);
-
-  if (!nob_cmd_run(&command))
-  {
-    nob_log(NOB_ERROR, "linking command failed\n");
     return false;
   }
 
