@@ -27,7 +27,7 @@ int main(void)
         BeginMode2D(player.camera);
           ClearBackground(BLACK);
 
-          DrawPlayer(&player);
+          DrawSquid(&player.squid);
         EndMode2D();
 
         DrawFPS(1, 1);
