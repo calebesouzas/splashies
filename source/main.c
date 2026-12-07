@@ -34,6 +34,7 @@ int main(void)
         BeginMode2D(player.camera);
           ClearBackground(BLACK);
 
+          DrawRectangleV((Vector2){-20, -30}, (Vector2){40, 20}, GRAY);
           DrawSquid(&player.squid);
         EndMode2D();
 
