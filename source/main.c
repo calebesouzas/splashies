@@ -15,6 +15,13 @@ int main(void)
   RenderTexture virtualScreen = SetupScreenTexture();
 
   Player player = SpawnPlayer(Vector2Zero());
+#ifdef ANDROID
+  float baseRadius = GetScreenWidthPercentage(10.0f);
+  float extraRadius = GetScreenWidthPercentage(20.0f);
+  float knobRadius = GetScreenWidthPercentage(5.0f);
+  Vector2 joystickPosition = GetScreenPositionByPercentage(20.0f, 70.0f);
+  player.touchJoystick = SetupJoystick(joystickPosition, baseRadius, extraRadius, knobRadius);
+#endif
 
   while (!WindowShouldClose())
   {
@@ -34,6 +41,13 @@ int main(void)
       EndTextureMode();
 
       DrawUpscaledScreen(virtualScreen);
+#ifdef ANDROID
+      for (int i = 0; i < GetTouchPointCount(); i++)
+      {
+        DrawCircleV(GetTouchPosition(i), 7.0f, YELLOW);
+      }
+      DrawJoystick(&player.touchJoystick);
+#endif
     EndDrawing();
   }
 

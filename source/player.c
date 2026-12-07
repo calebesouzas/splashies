@@ -23,13 +23,19 @@ Player SpawnPlayer(Vector2 spawnPosition)
 
 void UpdatePlayer(Player *player, float delta)
 {
-  // TODO: add Android joystick
+#ifdef ANDROID
+  UpdateTouchHUD(&player->touchJoystick);
+#endif
 
   if (!player->squid.directionLocked)
   {
+#ifdef ANDROID
+    player->squid.direction = GetJoystickDirection(&player->touchJoystick);
+#else
     player->squid.direction.x = IsKeyDown(KEY_D) - IsKeyDown(KEY_A);
     player->squid.direction.y = IsKeyDown(KEY_S) - IsKeyDown(KEY_W);
     player->squid.direction = Vector2Normalize(player->squid.direction);
+#endif
   }
 
   if (IsKeyPressed(KEY_SPACE))

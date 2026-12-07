@@ -19,14 +19,45 @@ Vector2 GetVirtualScreenCenter(void)
   return Vector2Scale(GetVirtualScreenDimensions(), 0.5);
 }
 
-float GetVirtualScreenWidth(void)
+int GetVirtualScreenWidth(void)
 {
-  return g_dimensions.x;
+  return (int) g_dimensions.x;
 }
 
-float GetVirtualScreenHeight(void)
+int GetVirtualScreenHeight(void)
 {
-  return g_dimensions.y;
+  return (int) g_dimensions.y;
+}
+
+Vector2 GetVirtualScreenPositionByPercentage(float xPercentage, float yPercentage)
+{
+  return (Vector2){
+    .x = floorf(GetVirtualScreenWidth()/100.0f * xPercentage),
+    .y = floorf(GetVirtualScreenHeight()/100.0f * yPercentage)
+  };
+}
+
+Vector2 GetScreenDimensions(void)
+{
+  return (Vector2){GetScreenWidth(), GetScreenHeight()};
+}
+
+Vector2 GetScreenPositionByPercentage(float xPercentage, float yPercentage)
+{
+  return (Vector2){
+    .x = floorf(GetScreenWidth()/100.0f * xPercentage),
+    .y = floorf(GetScreenHeight()/100.0f * yPercentage)
+  };
+}
+
+float GetScreenWidthPercentage(float percentage)
+{
+  return GetScreenWidth()/100.0f * percentage;
+}
+
+float GetScreenHeightPercentage(float percentage)
+{
+  return GetScreenHeight()/100.0f * percentage;
 }
 
 RenderTexture SetupScreenTexture(void)

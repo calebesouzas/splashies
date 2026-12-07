@@ -6,9 +6,17 @@
 
 RenderTexture SetupScreenTexture(void);
 void DrawUpscaledScreen(RenderTexture screen);
+
 Vector2 GetVirtualScreenDimensions(void);
 Vector2 GetVirtualScreenCenter(void);
-float GetVirtualScreenWidth(void);
-float GetVirtualScreenHeight(void);
+Vector2 GetVirtualScreenPositionByPercentage(float xPercentage, float yPercentage);
+
+int GetVirtualScreenWidth(void);
+int GetVirtualScreenHeight(void);
+
+Vector2 GetScreenDimensions(void);
+float GetScreenWidthPercentage(float percentage);
+float GetScreenHeightPercentage(float percentage);
+Vector2 GetScreenPositionByPercentage(float xPercentage, float yPercentage);
 
 #endif
