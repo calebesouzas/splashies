@@ -11,7 +11,7 @@ typedef struct {
   Camera2D camera;
   Squid squid;
 #ifdef ANDROID
-  Joystick touchJoystick;
+  TouchHUD touchHUD;
 #endif
 } Player;
 

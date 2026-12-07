@@ -16,9 +16,24 @@ typedef struct {
   bool holding;
 } Joystick;
 
+typedef struct {
+  Vector2 position;
+  float radius;
+  bool wasDown;
+  bool down;
+  bool pressed;
+} TouchButton;
+
+typedef struct {
+  Joystick joystick;
+  TouchButton dashButton;
+} TouchHUD;
+
 Joystick SetupJoystick(Vector2 screenPosition, float radius, float extra, float knobRadius);
+TouchButton SetupTouchButton(Vector2 screenPosition, float radius);
 Vector2 GetJoystickDirection(Joystick *joystick);
 void DrawJoystick(Joystick *Joystick);
-void UpdateTouchHUD(Joystick *joystick);
+void DrawTouchHUD(TouchHUD *hud);
+void UpdateTouchHUD(TouchHUD *hud);
 
 #endif /* ANDROID_H */

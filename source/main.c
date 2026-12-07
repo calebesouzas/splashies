@@ -20,7 +20,14 @@ int main(void)
   float extraRadius = GetScreenWidthPercentage(20.0f);
   float knobRadius = GetScreenWidthPercentage(5.0f);
   Vector2 joystickPosition = GetScreenPositionByPercentage(20.0f, 70.0f);
-  player.touchJoystick = SetupJoystick(joystickPosition, baseRadius, extraRadius, knobRadius);
+  player.touchHUD.joystick = SetupJoystick(joystickPosition, baseRadius, extraRadius, knobRadius);
+
+  Vector2 dashButtonPosition = {
+    .x = GetScreenWidthPercentage(75),
+    .y = GetScreenHeightPercentage(75)
+  };
+  float dashButtonRadius = GetScreenWidthPercentage(5);
+  player.touchHUD.dashButton = SetupTouchButton(dashButtonPosition, dashButtonRadius);
 #endif
 
   while (!WindowShouldClose())
@@ -47,7 +54,7 @@ int main(void)
       {
         DrawCircleV(GetTouchPosition(i), 7.0f, YELLOW);
       }
-      DrawJoystick(&player.touchJoystick);
+      DrawTouchHUD(&player.touchHUD);
 #endif
     EndDrawing();
   }

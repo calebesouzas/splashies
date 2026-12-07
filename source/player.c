@@ -24,13 +24,13 @@ Player SpawnPlayer(Vector2 spawnPosition)
 void UpdatePlayer(Player *player, float delta)
 {
 #ifdef ANDROID
-  UpdateTouchHUD(&player->touchJoystick);
+  UpdateTouchHUD(&player->touchHUD);
 #endif
 
   if (!player->squid.directionLocked)
   {
 #ifdef ANDROID
-    player->squid.direction = GetJoystickDirection(&player->touchJoystick);
+    player->squid.direction = GetJoystickDirection(&player->touchHUD.joystick);
 #else
     player->squid.direction.x = IsKeyDown(KEY_D) - IsKeyDown(KEY_A);
     player->squid.direction.y = IsKeyDown(KEY_S) - IsKeyDown(KEY_W);
@@ -38,7 +38,11 @@ void UpdatePlayer(Player *player, float delta)
 #endif
   }
 
+#ifdef ANDROID
+  if (player->touchHUD.dashButton.pressed)
+#else
   if (IsKeyPressed(KEY_SPACE))
+#endif
   {
     player->squid.dashBuffer = DASH_WINDOW;
   }
