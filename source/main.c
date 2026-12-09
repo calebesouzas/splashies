@@ -16,18 +16,7 @@ int main(void)
 
   Player player = SpawnPlayer(Vector2Zero());
 #ifdef ANDROID
-  float baseRadius = GetScreenWidthPercentage(10.0f);
-  float extraRadius = GetScreenWidthPercentage(20.0f);
-  float knobRadius = GetScreenWidthPercentage(5.0f);
-  Vector2 joystickPosition = GetScreenPositionByPercentage(20.0f, 70.0f);
-  player.touchHUD.joystick = SetupJoystick(joystickPosition, baseRadius, extraRadius, knobRadius);
-
-  Vector2 dashButtonPosition = {
-    .x = GetScreenWidthPercentage(75),
-    .y = GetScreenHeightPercentage(75)
-  };
-  float dashButtonRadius = GetScreenWidthPercentage(5);
-  player.touchHUD.dashButton = SetupTouchButton(dashButtonPosition, dashButtonRadius);
+  player.touchHUD = SetupTouchHUD();
 #endif
 
   while (!WindowShouldClose())
