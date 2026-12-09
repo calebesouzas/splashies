@@ -17,7 +17,7 @@
 #define INK_RELEASE_COOLDOWN 0.2
 #define INK_RELEASE_WINDOW 6
 
-#define SHOOT_FIELD_RADIUS 7.5
+#define SHOOT_FIELD_RADIUS (SQUID_RADIUS * 4)
 
 typedef struct {
   Vector2 position;
