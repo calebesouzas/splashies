@@ -34,7 +34,6 @@ int main(void)
           DrawSquid(&player.squid);
         EndMode2D();
 
-        DrawFPS(1, 1);
       EndTextureMode();
 
       DrawUpscaledScreen(virtualScreen);
@@ -45,6 +44,11 @@ int main(void)
       }
       DrawTouchHUD(&player.touchHUD);
 #endif
+      Vector2 fpsPosition = {
+        .x = GetScreenWidthPercentage(1),
+        .y = GetScreenHeightPercentage(1)
+      };
+      DrawFPS((int) fpsPosition.x, (int) fpsPosition.y);
     EndDrawing();
   }
 
