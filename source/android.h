@@ -27,12 +27,14 @@ typedef struct {
 typedef struct {
   Joystick joystick;
   TouchButton dashButton;
+  TouchButton inkButton;
 } TouchHUD;
 
 Joystick SetupJoystick(Vector2 screenPosition, float radius, float extra, float knobRadius);
 TouchButton SetupTouchButton(Vector2 screenPosition, float radius);
 Vector2 GetJoystickDirection(Joystick *joystick);
 void DrawJoystick(Joystick *Joystick);
+TouchHUD SetupTouchHUD(void);
 void DrawTouchHUD(TouchHUD *hud);
 void UpdateTouchHUD(TouchHUD *hud);
 
