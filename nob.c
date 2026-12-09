@@ -306,6 +306,51 @@ bool build(const Nob_File_Paths *sources)
   return result;
 }
 
+bool run_termux(void)
+{
+  Nob_Cmd command = {0};
+  nob_cmd_append(&command,
+    "am", "start", "--user", "0",
+      "com.calebesouzas.splashies/android.app.NativeActivity"
+  );
+  if (!nob_cmd_run(&command))
+  {
+    return false;
+  }
+  return true;
+}
+
+bool run_linux(void)
+{
+  Nob_Cmd command = {0};
+  nob_cmd_append(&command, "./build_linux/splashies");
+  if (!nob_cmd_run(&command))
+  {
+    return false;
+  }
+  return true;
+}
+
+bool run(void)
+{
+  bool result = false;
+
+#if defined(__linux__)
+  if (getenv("TERMUX_VERSION") != NULL)
+    result = run_termux();
+  else
+    result = run_linux();
+#else
+  #error "unknown OS (only linux is supported at the moment)"
+#endif
+
+  if (result == false)
+  {
+    nob_log(NOB_ERROR, "run game command failed");
+  }
+  return result;
+}
+
 int main(int argc, char **argv)
 {
   NOB_GO_REBUILD_URSELF(argc, argv);
@@ -322,6 +367,14 @@ int main(int argc, char **argv)
   if (!build(&source_paths))
   {
     return 1;
+  }
+
+  if (argc > 1 && strncmp(argv[1], "run", 3) == 0)
+  {
+    if (!run())
+    {
+      return 1;
+    }
   }
   return 0;
 }
