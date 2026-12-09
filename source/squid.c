@@ -12,6 +12,9 @@ Squid SpawnSquid(Vector2 spawnPosition)
     .dashRemainingDuration = 0.0f,
     .dashRemainingCooldown = DASH_COOLDOWN,
     .dashBuffer = 0,
+    .ink = {
+      .variant = INK_STORED,
+    },
   };
 
   return squid;
@@ -47,18 +50,43 @@ void DashFinish(Squid *squid)
   squid->dashFailed = false;
 }
 
+void ShootInk(Squid *squid)
+{
+  squid->ink.variant = INK_BULLET;
+  InkBullet *bullet = &squid->ink.as.bullet;
+  const InkBullet bulletZero = {0};
+  *bullet = bulletZero;
+
+  bullet->direction = Vector2Negate(squid->direction);
+  bullet->position = squid->position;
+  bullet->remainingTime = INK_BULLET_INITIAL_TIME;
+}
+
 void UpdateSquid(Squid *squid, float delta)
 {
   float speed = SQUID_SPEED;
 
   if (DashWanted(squid))
   {
-    squid->dashFailed = !DashStart(squid);
+    if (DashStart(squid))
+    {
+      ShootInk(squid);
+    }
+    else
+    {
+      squid->dashFailed = true;
+    }
+
     squid->dashBuffer -= 1;
     if (squid->dashBuffer < 0)
     {
       squid->dashBuffer = 0;
     }
+  }
+
+  if (squid->ink.variant != INK_STORED)
+  {
+    UpdateInkEntity(&squid->ink, delta);
   }
 
   if (DashActive(squid)) // switch to 'else-if' if any weird bugs appear
@@ -82,9 +110,11 @@ void UpdateSquid(Squid *squid, float delta)
 
 void DrawSquid(Squid *squid)
 {
+  DrawInkEntity(&squid->ink);
+
   Vector2 positionRounded = (Vector2){
-    .x = ROUND_FUNCTION(squid->position.x),
-    .y = ROUND_FUNCTION(squid->position.y)
+    .x = floorf(squid->position.x),
+    .y = floorf(squid->position.y)
   };
   DrawCircleV(positionRounded, SQUID_RADIUS, DashActive(squid) ? SKYBLUE : BLUE);
 
