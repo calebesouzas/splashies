@@ -66,7 +66,7 @@ void UpdateSquid(Squid *squid, float delta)
 {
   float speed = SQUID_SPEED;
 
-  if (DashWanted(squid))
+  if (DashWanted(squid) && !DashActive(squid))
   {
     if (DashStart(squid))
     {
