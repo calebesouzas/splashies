@@ -47,6 +47,15 @@ void UpdatePlayer(Player *player, float delta)
     player->squid.dashBuffer = DASH_WINDOW;
   }
 
+#ifdef ANDROID
+  if (player->touchHUD.inkButton.pressed)
+#else
+  if (IsKeyPressed(KEY_J))
+#endif
+  {
+    player->squid.inkReleaseBuffer = INK_RELEASE_WINDOW;
+  }
+
   UpdateSquid(&player->squid, delta);
 
   Vector2 positionRounded = (Vector2){

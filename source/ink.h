@@ -3,6 +3,8 @@
 
 #include <raylib.h>
 
+#define INK_ORB_RADIUS 2.0f
+
 typedef struct {
   Vector2 position;
 } InkOrb;

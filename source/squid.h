@@ -14,6 +14,11 @@
 
 #include "ink.h"
 
+#define INK_RELEASE_COOLDOWN 0.2
+#define INK_RELEASE_WINDOW 6
+
+#define SHOOT_FIELD_RADIUS 7.5
+
 typedef struct {
   Vector2 position;
   Vector2 velocity;
@@ -21,9 +26,11 @@ typedef struct {
   float dashRemainingDuration;
   float dashRemainingCooldown;
   unsigned short dashBuffer;
+  unsigned short inkReleaseBuffer;
   bool dashFailed;
   bool directionLocked;
   InkEntity ink;
+  float inkRemainingCooldown;
 } Squid;
 
 Squid SpawnSquid(Vector2 spawnPosition);

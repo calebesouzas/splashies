@@ -31,8 +31,31 @@ void DrawInkBullet(InkBullet *bullet)
   DrawCircleV(positionRounded, INK_BULLET_RADIUS, INK_BULLET_COLOR);
 }
 
+void DrawInkOrb(InkOrb *orb)
+{
+  Vector2 positionRounded = {
+    .x = floorf(orb->position.x),
+    .y = floorf(orb->position.y)
+  };
+
+  Vector3 orbHsv = ColorToHSV(DARKBLUE);
+  orbHsv.z -= 0.1; // 10% darker
+
+  Color orbColor = ColorFromHSV(orbHsv.x, orbHsv.y, orbHsv.z);
+  DrawCircleV(positionRounded, INK_ORB_RADIUS, orbColor);
+}
+
 void DrawInkEntity(InkEntity *entity)
 {
-  if (entity->variant == INK_BULLET)
-    DrawInkBullet(&entity->as.bullet);
+  switch (entity->variant)
+  {
+    case INK_BULLET:
+      DrawInkBullet(&entity->as.bullet);
+      break;
+    case INK_ORB:
+      DrawInkOrb(&entity->as.orb);
+      break;
+    case INK_STORED:
+      break;
+  }
 }

@@ -1,6 +1,10 @@
 #include <raylib.h>
 #include <raymath.h>
 
+#ifndef NULL
+#define NULL ((void*)0)
+#endif
+
 #include "squid.h"
 
 Squid SpawnSquid(Vector2 spawnPosition)
@@ -50,16 +54,49 @@ void DashFinish(Squid *squid)
   squid->dashFailed = false;
 }
 
+bool InkWanted(Squid *squid)
+{
+  return squid->inkReleaseBuffer > 0;
+}
+
+void InkCooldownUpdate(Squid *squid, float delta)
+{
+  if (squid->inkRemainingCooldown > 0.0f)
+    squid->inkRemainingCooldown -= delta;
+}
+
+bool InkRelease(Squid *squid)
+{
+  if (squid->inkRemainingCooldown > 0.0f)
+  {
+    return false;
+  }
+
+  squid->ink.variant = INK_ORB;
+  InkOrb *orb = &squid->ink.as.orb;
+  orb->position = squid->position;
+
+  squid->inkRemainingCooldown = INK_RELEASE_COOLDOWN;
+  return true;
+}
+
 void ShootInk(Squid *squid)
 {
-  squid->ink.variant = INK_BULLET;
-  InkBullet *bullet = &squid->ink.as.bullet;
-  const InkBullet bulletZero = {0};
-  *bullet = bulletZero;
+  if (squid->ink.variant != INK_ORB)
+    return;
 
-  bullet->direction = Vector2Negate(squid->direction);
-  bullet->position = squid->position;
-  bullet->remainingTime = INK_BULLET_INITIAL_TIME;
+  InkOrb *orb = &squid->ink.as.orb;
+
+  if (CheckCollisionCircles(squid->position, SHOOT_FIELD_RADIUS, orb->position, INK_ORB_RADIUS))
+  {
+    Vector2 orbPosition = orb->position; // copy
+
+    orb = NULL;
+    squid->ink.variant = INK_BULLET;
+    InkBullet *bullet = &squid->ink.as.bullet;
+
+    bullet->direction = Vector2Normalize(Vector2Subtract(orbPosition, squid->position));
+  }
 }
 
 void UpdateSquid(Squid *squid, float delta)
