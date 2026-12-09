@@ -50,8 +50,8 @@ void UpdatePlayer(Player *player, float delta)
   UpdateSquid(&player->squid, delta);
 
   Vector2 positionRounded = (Vector2){
-    .x = ROUND_FUNCTION(player->squid.position.x),
-    .y = ROUND_FUNCTION(player->squid.position.y)
+    .x = floorf(player->squid.position.x),
+    .y = floorf(player->squid.position.y)
   };
   player->camera.target = positionRounded;
 }
