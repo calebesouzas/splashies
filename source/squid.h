@@ -28,6 +28,7 @@ typedef struct {
   unsigned short dashBuffer;
   unsigned short inkReleaseBuffer;
   bool dashFailed;
+  bool inkReleaseFailed;
   bool directionLocked;
   InkEntity ink;
   float inkRemainingCooldown;

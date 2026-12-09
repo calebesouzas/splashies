@@ -80,6 +80,12 @@ bool InkRelease(Squid *squid)
   return true;
 }
 
+void ShootFinish(Squid *squid)
+{
+  squid->inkRemainingCooldown = INK_RELEASE_COOLDOWN;
+  squid->inkReleaseFailed = false;
+}
+
 void ShootInk(Squid *squid)
 {
   if (squid->ink.variant != INK_ORB)
@@ -96,6 +102,11 @@ void ShootInk(Squid *squid)
     InkBullet *bullet = &squid->ink.as.bullet;
 
     bullet->direction = Vector2Normalize(Vector2Subtract(orbPosition, squid->position));
+    bullet->position = orbPosition;
+    bullet->velocity = Vector2Zero();
+    bullet->remainingTime = INK_BULLET_INITIAL_TIME;
+
+    ShootFinish(squid);
   }
 }
 
@@ -108,6 +119,7 @@ void UpdateSquid(Squid *squid, float delta)
     if (DashStart(squid))
     {
       ShootInk(squid);
+      squid->dashFailed = false;
     }
     else
     {
@@ -120,6 +132,18 @@ void UpdateSquid(Squid *squid, float delta)
       squid->dashBuffer = 0;
     }
   }
+
+  if (InkWanted(squid))
+  {
+    squid->inkReleaseBuffer -= 1;
+    if (squid->inkReleaseBuffer < 0)
+      squid->inkReleaseBuffer = 0;
+
+    if (squid->ink.variant == INK_STORED)
+      squid->inkReleaseFailed = !InkRelease(squid);
+  }
+
+  InkCooldownUpdate(squid, delta);
 
   if (squid->ink.variant != INK_STORED)
   {
