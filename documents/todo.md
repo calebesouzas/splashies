@@ -9,3 +9,4 @@
 [ ] Create single entity buffer (to iterate when processing physics).
 [ ] Check bullet collisions and trigger an effect.
 [ ] Check all collisions and slide or trigger effect.
+[ ] Add ink orb cost and storage (fixed size `InkEntity` buffer - object pooling on the root).
