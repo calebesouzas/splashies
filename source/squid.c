@@ -32,7 +32,7 @@ bool DashActive(Squid *squid)
 
 bool DashStart(Squid *squid)
 {
-  if (squid->dashRemainingCooldown > 0.0f)
+  if (squid->dashRemainingCooldown > 0.0f || Vector2LengthSqr(squid->direction) < EPSILON)
   {
     return false;
   }
