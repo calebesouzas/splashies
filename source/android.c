@@ -92,17 +92,8 @@ void UpdateTouchHUD(TouchHUD *hud)
       continue;
     }
 
-    if (CheckCollisionPointCircle(point, dashButton->position, dashButton->radius))
-    {
-      dashButton->pressed = !dashButton->down;
-      dashButton->down = true;
-      continue;
-    }
-    else
-    {
-      dashButton->pressed = false;
-      dashButton->down = false;
-    }
+    dashButton->down = CheckCollisionPointCircle(point, dashButton->position, dashButton->radius);
+    dashButton->pressed = dashButton->down && !dashButton->wasDown;
   }
 
   if (!joystick->holding)
