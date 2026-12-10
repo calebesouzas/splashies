@@ -7,7 +7,7 @@ bool UpdateInkBullet(InkBullet *bullet, float delta)
   if (bullet->remainingTime <= 0.0f)
     return true;
 
-  bullet->velocity = Vector2Scale(bullet->direction, INK_BULLET_SPEED);
+  bullet->velocity = Vector2Scale(bullet->direction, INK_BULLET_SPEED * bullet->forceRatio);
   Vector2 positionDelta = Vector2Scale(bullet->velocity, delta);
   bullet->position = Vector2Add(bullet->position, positionDelta);
 
