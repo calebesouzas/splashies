@@ -1,6 +1,6 @@
 # Task List
 ## Dec 9 2026
-[ ] Switch from dash-shoot 'backwards' to release orb and dash nearby to shoot:
+[x] Switch from dash-shoot 'backwards' to release orb and dash nearby to shoot:
     - fixed force;
     - instant and biggest field.
 [ ] Add variable force (determined by the distance).
