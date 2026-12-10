@@ -11,7 +11,7 @@ typedef struct {
 
 #define INK_BULLET_RADIUS 3.0f
 #define INK_BULLET_COLOR DARKBLUE
-#define INK_BULLET_SPEED 200.0f
+#define INK_BULLET_SPEED 100.0f
 #define INK_BULLET_INITIAL_TIME 1.0f
 
 typedef struct {
