@@ -98,8 +98,6 @@ void ShootInk(Squid *squid)
     Vector2 orbPosition = orb->position; // copy
     float totalDistance = Vector2Distance(squid->position, orbPosition);
     float borderDistance = totalDistance - SQUID_RADIUS;
-    if (borderDistance < 0.0f)
-      borderDistance = SQUID_RADIUS;
 
     orb = NULL;
     squid->ink.variant = INK_BULLET;
@@ -109,7 +107,11 @@ void ShootInk(Squid *squid)
     bullet->position = orbPosition;
     bullet->velocity = Vector2Zero();
     bullet->remainingTime = INK_BULLET_INITIAL_TIME;
-    bullet->forceRatio = 1 - 1/borderDistance;
+
+#define MIN SQUID_RADIUS
+#define MAX SHOOT_FIELD_RADIUS
+
+    bullet->forceRatio = 1 - fmax(0, fmin(1, (borderDistance - MIN) / (MAX - MIN)));
 
     ShootFinish(squid);
   }
