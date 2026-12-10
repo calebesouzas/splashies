@@ -3,7 +3,7 @@
 [x] Switch from dash-shoot 'backwards' to release orb and dash nearby to shoot:
     - fixed force;
     - instant and biggest field.
-[ ] Add variable force (determined by the distance).
+[x] Add variable force (determined by the distance).
 [ ] Add incremental field radius for variable delay.
 [ ] Implement ink pool.
 [ ] Create single entity buffer (to iterate when processing physics).
