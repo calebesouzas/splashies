@@ -74,7 +74,12 @@ bool InkRelease(Squid *squid)
 
   squid->ink.variant = INK_ORB;
   InkOrb *orb = &squid->ink.as.orb;
-  orb->position = squid->position;
+
+  Vector2 direction = squid->direction;
+  if (Vector2LengthSqr(direction) < 0.2*0.2)
+    direction = (Vector2){0.0f, -1.0f};
+
+  orb->position = Vector2Add(squid->position, Vector2Scale(direction, SQUID_RADIUS + 5));
 
   squid->inkRemainingCooldown = INK_RELEASE_COOLDOWN;
   return true;
