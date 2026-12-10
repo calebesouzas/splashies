@@ -152,7 +152,7 @@ void UpdateSquid(Squid *squid, float delta)
 
   if (DashActive(squid)) // switch to 'else-if' if any weird bugs appear
   {
-    speed += DASH_FORCE;
+    speed = DASH_FORCE;
     squid->dashRemainingDuration -= delta;
     if (squid->dashRemainingDuration <= 0.0f)
     {
