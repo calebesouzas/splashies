@@ -5,7 +5,7 @@
 #include <math.h>
 
 #define SQUID_RADIUS 6 // px
-#define SQUID_SPEED 20 // px/s
+#define SQUID_SPEED 50 // px/s
 
 #define DASH_FORCE 200 // px/s (usage: replace speed)
 #define DASH_DURATION 0.2 // s
