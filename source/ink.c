@@ -4,15 +4,27 @@
 
 bool UpdateInkBullet(InkBullet *bullet, float delta)
 {
-  if (bullet->remainingTime <= 0.0f)
+  if (bullet->remainingDistance <= 0.0f)
     return true;
+
+  bool finish = false;
 
   bullet->velocity = Vector2Scale(bullet->direction, INK_BULLET_SPEED * bullet->forceRatio);
   Vector2 positionDelta = Vector2Scale(bullet->velocity, delta);
-  bullet->position = Vector2Add(bullet->position, positionDelta);
+  float distance = Vector2Length(positionDelta);
 
-  bullet->remainingTime -= delta;
-  return false;
+  if (distance > bullet->remainingDistance)
+  {
+    finish = true;
+    positionDelta = Vector2Scale(Vector2Normalize(positionDelta), bullet->remainingDistance);
+  }
+  else
+  {
+    bullet->remainingDistance -= distance;
+  }
+
+  bullet->position = Vector2Add(bullet->position, positionDelta);
+  return finish;
 }
 
 void UpdateInkEntity(InkEntity *entity, float delta)

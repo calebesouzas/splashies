@@ -111,7 +111,7 @@ void ShootInk(Squid *squid)
     bullet->direction = Vector2Normalize(Vector2Subtract(orbPosition, squid->position));
     bullet->position = orbPosition;
     bullet->velocity = Vector2Zero();
-    bullet->remainingTime = INK_BULLET_INITIAL_TIME;
+    bullet->remainingDistance = INK_BULLET_INITIAL_DISTANCE;
 
 #define MIN SQUID_RADIUS
 #define MAX SHOOT_FIELD_RADIUS
