@@ -7,6 +7,7 @@
 
 typedef struct {
   Vector2 position;
+  const Vector2 *squidPosition;
 } InkOrb;
 
 #define INK_BULLET_RADIUS 3.0f
@@ -20,6 +21,7 @@ typedef struct {
   Vector2 direction;
   float remainingDistance;
   float forceRatio;
+  const Vector2 *squidPosition;
 } InkBullet;
 
 typedef enum {
@@ -30,6 +32,7 @@ typedef enum {
 
 typedef struct {
   InkVariant variant;
+  const Vector2 *squidPosition;
   union {
     InkOrb orb;
     InkBullet bullet;
@@ -37,9 +40,9 @@ typedef struct {
 } InkEntity;
 
 void UpdateInkEntity(InkEntity *entity, float delta);
-bool UpdateInkBullet(InkBullet *bullet, float delta);
-
-void DrawInkBullet(InkBullet *bullet);
 void DrawInkEntity(InkEntity *entity);
+
+void InkSetOrb(InkEntity *entity, Vector2 newPosition);
+void InkSetBullet(InkEntity *entity, Vector2 direction, float forceRatio);
 
 #endif /* INK_H */

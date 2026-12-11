@@ -74,3 +74,26 @@ void DrawInkEntity(InkEntity *entity)
       break;
   }
 }
+
+void InkSetOrb(InkEntity *entity, Vector2 newPosition)
+{
+  entity->variant = INK_ORB;
+  InkOrb *orb = &entity->as.orb;
+
+  orb->position = newPosition;
+  orb->squidPosition = entity->squidPosition;
+}
+
+void InkSetBullet(InkEntity *entity, Vector2 direction, float forceRatio)
+{
+  Vector2 orbPosition = entity->as.orb.position;
+
+  entity->variant = INK_BULLET;
+  InkBullet *bullet = &entity->as.bullet;
+
+  bullet->direction = direction;
+  bullet->position = orbPosition;
+  bullet->velocity = Vector2Zero();
+  bullet->remainingDistance = INK_BULLET_INITIAL_DISTANCE;
+  bullet->forceRatio = forceRatio;
+}

@@ -72,14 +72,11 @@ bool InkRelease(Squid *squid)
     return false;
   }
 
-  squid->ink.variant = INK_ORB;
-  InkOrb *orb = &squid->ink.as.orb;
-
   Vector2 direction = squid->direction;
   if (Vector2LengthSqr(direction) < 0.2*0.2)
     direction = (Vector2){0.0f, -1.0f};
 
-  orb->position = Vector2Add(squid->position, Vector2Scale(direction, SQUID_RADIUS + 5));
+  InkSetOrb(&squid->ink, Vector2Add(squid->position, Vector2Scale(direction, SQUID_RADIUS + 5)));
 
   squid->inkRemainingCooldown = INK_RELEASE_COOLDOWN;
   return true;
@@ -100,24 +97,18 @@ void ShootInk(Squid *squid)
 
   if (CheckCollisionCircles(squid->position, SHOOT_FIELD_RADIUS, orb->position, INK_ORB_RADIUS))
   {
-    Vector2 orbPosition = orb->position; // copy
-    float totalDistance = Vector2Distance(squid->position, orbPosition);
+    float totalDistance = Vector2Distance(squid->position, orb->position);
     float borderDistance = totalDistance - SQUID_RADIUS;
 
-    orb = NULL;
     squid->ink.variant = INK_BULLET;
-    InkBullet *bullet = &squid->ink.as.bullet;
 
-    bullet->direction = Vector2Normalize(Vector2Subtract(orbPosition, squid->position));
-    bullet->position = orbPosition;
-    bullet->velocity = Vector2Zero();
-    bullet->remainingDistance = INK_BULLET_INITIAL_DISTANCE;
+    Vector2 direction = Vector2Normalize(Vector2Subtract(orb->position, squid->position));
 
 #define MIN SQUID_RADIUS
 #define MAX SHOOT_FIELD_RADIUS
+    float forceRatio = 1 - fmax(0, fmin(1, (borderDistance - MIN) / (MAX - MIN)));
 
-    bullet->forceRatio = 1 - fmax(0, fmin(1, (borderDistance - MIN) / (MAX - MIN)));
-
+    InkSetBullet(&squid->ink, direction, forceRatio);
     ShootFinish(squid);
   }
 }
