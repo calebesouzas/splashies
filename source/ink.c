@@ -41,6 +41,9 @@ void DrawInkBullet(InkBullet *bullet)
     .y = floorf(bullet->position.y)
   };
   DrawCircleV(positionRounded, INK_BULLET_RADIUS, INK_BULLET_COLOR);
+
+  Vector4 outlineColor = {1, 1, 1, bullet->forceRatio};
+  DrawCircleLinesV(positionRounded, INK_BULLET_RADIUS, ColorFromNormalized(outlineColor));
 }
 
 void DrawInkOrb(InkOrb *orb)
