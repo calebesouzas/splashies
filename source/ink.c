@@ -52,6 +52,16 @@ void DrawInkOrb(InkOrb *orb)
     .x = floorf(orb->position.x),
     .y = floorf(orb->position.y)
   };
+  Vector2 direction = Vector2Normalize(Vector2Subtract(orb->position, *orb->squidPosition));
+  Vector2 reachPreview = Vector2Add(orb->position,
+      Vector2Scale(direction, INK_BULLET_INITIAL_DISTANCE));
+  Vector2 reachPreviewRounded = {
+    .x = floorf(reachPreview.x),
+    .y = floorf(reachPreview.y)
+  };
+
+  Color previewColor = ColorAlpha(WHITE, INK_BULLET_PREVIEW_ALPHA);
+  DrawLineEx(positionRounded, reachPreviewRounded, INK_ORB_RADIUS, previewColor);
 
   Vector3 orbHsv = ColorToHSV(DARKBLUE);
   orbHsv.z -= 0.1; // 10% darker

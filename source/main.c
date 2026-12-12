@@ -15,6 +15,8 @@ int main(void)
   RenderTexture virtualScreen = SetupScreenTexture();
 
   Player player = SpawnPlayer(Vector2Zero());
+  SetupSquid(&player.squid);
+
 #ifdef ANDROID
   player.touchHUD = SetupTouchHUD();
 #endif

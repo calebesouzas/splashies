@@ -14,6 +14,7 @@ typedef struct {
 #define INK_BULLET_COLOR DARKBLUE
 #define INK_BULLET_SPEED 200.0f
 #define INK_BULLET_INITIAL_DISTANCE 100
+#define INK_BULLET_PREVIEW_ALPHA 0.35
 
 typedef struct {
   Vector2 position;

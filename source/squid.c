@@ -24,6 +24,11 @@ Squid SpawnSquid(Vector2 spawnPosition)
   return squid;
 }
 
+void SetupSquid(Squid *squid)
+{
+  squid->ink.squidPosition = &squid->position;
+}
+
 bool DashWanted(Squid *squid)
 {
   return squid->dashBuffer > 0;

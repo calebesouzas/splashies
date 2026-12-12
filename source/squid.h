@@ -38,6 +38,7 @@ typedef struct {
 } Squid;
 
 Squid SpawnSquid(Vector2 spawnPosition);
+void SetupSquid(Squid *squid);
 void UpdateSquid(Squid *squid, float delta);
 void DrawSquid(Squid *squid);
 
